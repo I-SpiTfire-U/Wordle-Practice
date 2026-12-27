@@ -1,11 +1,26 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 
 public class WordCollection
 {
   private readonly HashSet<string> _Words;
   private readonly string[] _WordsArray;
+
+  public WordCollection()
+  {
+    using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("5-letter-words.txt");
+    using StreamReader reader = new(stream);
+    HashSet<string> words = new(StringComparer.Ordinal);
+
+    while (reader.ReadLine() is { } line)
+    {
+      words.Add(line);
+    }
+    _Words = words;
+    _WordsArray = [.. words];
+  }
 
   public WordCollection(string filePath, int wordLength)
   {

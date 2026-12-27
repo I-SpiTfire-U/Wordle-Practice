@@ -4,18 +4,19 @@ public static class Program
 {
   public static void Main(string[] args)
   {
+    Console.Title = "Wordle Practice";
+    
+    WordCollection wordCollection;
     if (args.Length <= 0)
     {
-      Console.WriteLine("Please provide a word file and pass it using './wordle-practice <WORD_FILE>");
-      return;
+      wordCollection = new();  
     }
-    
-    Console.Title = "Wordle Practice";
-
-    string wordFile = args[0];
-    int wordLength = args.Length > 1 ? int.Parse(args[1]) : 5;
-
-    WordCollection wordCollection = new(wordFile, wordLength);
+    else
+    {    
+      string wordFile = args[0];
+      int wordLength = args.Length > 1 ? int.Parse(args[1]) : 5;
+      wordCollection = new(wordFile, wordLength);
+    }
 
     while (true)
     {

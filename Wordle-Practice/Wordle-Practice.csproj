@@ -6,8 +6,10 @@
     <RootNamespace>Wordle_Practice</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(Configuration)' == 'Release'">
-    <None Update="words.txt" CopyToOutputDirectory="PreserveNewest" />
+  <ItemGroup>
+    <Content Include="assets/*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
